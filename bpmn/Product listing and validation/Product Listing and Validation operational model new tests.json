@@ -1,0 +1,413 @@
+{
+  "processId": "brfn-s3-marketplace-clean",
+  "testCases": [
+    {
+      "name": "TC01 - Automated Valid Non-Organic Product",
+      "description": "Verifies automatic validation and simulated publication of a valid non-organic product",
+      "instructions": [
+        {
+          "type": "PUBLISH_MESSAGE",
+          "name": "brfn-s3-product-listing-submitted",
+          "variables": {
+            "listingId": "S3-CLEAN-001",
+            "productName": "Fresh Apples",
+            "productDescription": "Locally grown fresh apples",
+            "productPrice": 1.5,
+            "stockQuantity": 20,
+            "organicClaimed": false
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "brfn-s3-marketplace-clean"
+          },
+          "elementSelector": {
+            "elementId": "Event_02qjxzp"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799870995358",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "Event_1wpuzj2",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_03pzb54",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1496whp",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1q3fjg3",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_02nyc02",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_02qjxzp",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_01b5zj5",
+          "Flow_01hn026",
+          "Flow_0h9ebyv",
+          "Flow_0uk3uvp",
+          "Flow_1ocyk3r"
+        ]
+      }
+    },
+    {
+      "name": "TC02 - Automated Valid Organic Product",
+      "description": "Tests automated product validation, simulated organic certificate verification through OCVS, and successful publication of a valid organic product.",
+      "instructions": [
+        {
+          "type": "PUBLISH_MESSAGE",
+          "name": "brfn-s3-product-listing-submitted",
+          "variables": {
+            "listingId": "S3-CLEAN-002",
+            "productName": "Organic Carrots",
+            "productDescription": "Fresh locally grown organic carrots",
+            "productPrice": 1.8,
+            "stockQuantity": 30,
+            "organicClaimed": true,
+            "organicCertificateNumber": "ORG-12345"
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "brfn-s3-marketplace-clean"
+          },
+          "elementSelector": {
+            "elementId": "Event_02qjxzp"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799870996502",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "Event_1wpuzj2",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_03pzb54",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1496whp",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1q3fjg3",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_0yi80zr",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_19mae2m",
+            "elementType": "bpmn:EventBasedGateway"
+          },
+          {
+            "flowNodeId": "Event_0fb5y4e",
+            "elementType": "bpmn:IntermediateCatchEvent"
+          },
+          {
+            "flowNodeId": "Gateway_0a3k2cm",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_02nyc02",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_02qjxzp",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_01b5zj5",
+          "Flow_01hn026",
+          "Flow_0h9ebyv",
+          "Flow_04m57wf",
+          "Flow_1ltdh77",
+          "Flow_0sr6p0q",
+          "Flow_1hdppcj",
+          "Flow_1ocyk3r"
+        ]
+      }
+    },
+    {
+      "name": "TC03- Invalid Organic Certificate",
+      "description": "Tests the rejection of invalid organic certification, correction of certificate details(using python simulation), re-verification, and successful product publication.",
+      "instructions": [
+        {
+          "type": "PUBLISH_MESSAGE",
+          "name": "brfn-s3-product-listing-submitted",
+          "variables": {
+            "listingId": "S3-CLEAN-026",
+            "productName": "Organic Potatoes",
+            "productDescription": "Fresh organic potatoes",
+            "productPrice": 1.8,
+            "stockQuantity": 25,
+            "organicClaimed": true,
+            "organicCertificateNumber": "ORG-99999"
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "brfn-s3-marketplace-clean"
+          },
+          "elementSelector": {
+            "elementId": "Event_02qjxzp"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799871094599",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "Event_1wpuzj2",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_03pzb54",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1496whp",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1q3fjg3",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_0yi80zr",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_19mae2m",
+            "elementType": "bpmn:EventBasedGateway"
+          },
+          {
+            "flowNodeId": "Event_0fb5y4e",
+            "elementType": "bpmn:IntermediateCatchEvent"
+          },
+          {
+            "flowNodeId": "Gateway_0a3k2cm",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_16nb6ok",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_0p89ynw",
+            "elementType": "bpmn:IntermediateCatchEvent"
+          },
+          {
+            "flowNodeId": "Activity_02nyc02",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_02qjxzp",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_01b5zj5",
+          "Flow_01hn026",
+          "Flow_0h9ebyv",
+          "Flow_04m57wf",
+          "Flow_0veiair",
+          "Flow_14idfhb",
+          "Flow_0shl6vz",
+          "Flow_1ltdh77",
+          "Flow_0sr6p0q",
+          "Flow_1hdppcj",
+          "Flow_1ocyk3r"
+        ]
+      }
+    },
+    {
+      "name": "TC04 - Invalid Product Information",
+      "description": "Tests the automatic detection of invalid product details, correction request, resubmission(python simulation), revalidation, and successful product publication.",
+      "instructions": [
+        {
+          "type": "PUBLISH_MESSAGE",
+          "name": "brfn-s3-product-listing-submitted",
+          "variables": {
+            "listingId": "S3-CLEAN-029",
+            "productName": "Fresh Carrots",
+            "productDescription": "Locally grown carrots",
+            "productPrice": -5,
+            "stockQuantity": 10,
+            "organicClaimed": false,
+            "organicCertificateNumber": "",
+            "simulateProductCorrection": true,
+            "correctedProductPrice": 5.5,
+            "correctionMessageName": "corrected-product-details"
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "brfn-s3-marketplace-clean"
+          },
+          "elementSelector": {
+            "elementId": "Event_02qjxzp"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799871104421",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "Event_1wpuzj2",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_03pzb54",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1496whp",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_0ttkrz2",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_19tjc5o",
+            "elementType": "bpmn:IntermediateCatchEvent"
+          },
+          {
+            "flowNodeId": "Gateway_1q3fjg3",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_02nyc02",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_02qjxzp",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_01b5zj5",
+          "Flow_1od5vqq",
+          "Flow_0qhzu79",
+          "Flow_1ldmodb",
+          "Flow_01hn026",
+          "Flow_0h9ebyv",
+          "Flow_0uk3uvp",
+          "Flow_1ocyk3r"
+        ]
+      }
+    },
+    {
+      "name": "TC05 – Organic Verification Timeout",
+      "description": "When verification times out, the system handles the timeout, notifies the producer, and leaves the product listing pending verification.",
+      "instructions": [
+        {
+          "type": "PUBLISH_MESSAGE",
+          "name": "brfn-s3-product-listing-submitted",
+          "variables": {
+            "listingId": "S3-CLEAN-030",
+            "productName": "Organic Carrots",
+            "productDescription": "Locally grown organic carrots",
+            "productPrice": 5.5,
+            "stockQuantity": 10,
+            "organicClaimed": true,
+            "organicCertificateNumber": "ORG-12345",
+            "simulateVerificationTimeout": true,
+            "producerEmail": "producer@example.com"
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "brfn-s3-marketplace-clean"
+          },
+          "elementSelector": {
+            "elementId": "Event_0jvja22"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799871111007",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "Event_1wpuzj2",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_03pzb54",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1496whp",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1q3fjg3",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_0yi80zr",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_19mae2m",
+            "elementType": "bpmn:EventBasedGateway"
+          },
+          {
+            "flowNodeId": "Event_0ctme9c",
+            "elementType": "bpmn:IntermediateCatchEvent"
+          },
+          {
+            "flowNodeId": "Activity_0wry9ld",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Activity_0bwq9va",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_0jvja22",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_01b5zj5",
+          "Flow_01hn026",
+          "Flow_0h9ebyv",
+          "Flow_04m57wf",
+          "Flow_1ltdh77",
+          "Flow_0j2g9c8",
+          "Flow_0enitxl",
+          "Flow_1fkdadg"
+        ]
+      }
+    }
+  ]
+}
