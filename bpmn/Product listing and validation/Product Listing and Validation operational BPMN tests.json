@@ -225,6 +225,70 @@
           "Flow_1ocyk3r"
         ]
       }
+    },
+    {
+      "name": "TC03 - Fully Automated Non-Organic Product",
+      "description": "Tests automatic validation and simulated publication of a valid non-organic product",
+      "instructions": [
+        {
+          "type": "PUBLISH_MESSAGE",
+          "name": "product-listing-submitted",
+          "variables": {
+            "listingId": "TEST-006",
+            "productName": "Fresh Apples",
+            "productDescription": "Locally grown apples",
+            "productPrice": 3.5,
+            "stockQuantity": 20,
+            "organicClaimed": false
+          }
+        },
+        {
+          "type": "ASSERT_ELEMENT_INSTANCE",
+          "processInstanceSelector": {
+            "processDefinitionId": "Process_1dc868v"
+          },
+          "elementSelector": {
+            "elementId": "Event_02qjxzp"
+          },
+          "state": "IS_COMPLETED"
+        }
+      ],
+      "metadata": {
+        "processInstanceId": "2251799867746586",
+        "coveredFlowNodes": [
+          {
+            "flowNodeId": "Event_1wpuzj2",
+            "elementType": "bpmn:StartEvent"
+          },
+          {
+            "flowNodeId": "Activity_03pzb54",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Gateway_1496whp",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Gateway_1q3fjg3",
+            "elementType": "bpmn:ExclusiveGateway"
+          },
+          {
+            "flowNodeId": "Activity_02nyc02",
+            "elementType": "bpmn:ServiceTask"
+          },
+          {
+            "flowNodeId": "Event_02qjxzp",
+            "elementType": "bpmn:EndEvent"
+          }
+        ],
+        "coveredSequenceFlows": [
+          "Flow_01b5zj5",
+          "Flow_01hn026",
+          "Flow_0h9ebyv",
+          "Flow_0uk3uvp",
+          "Flow_1ocyk3r"
+        ]
+      }
     }
   ]
 }
