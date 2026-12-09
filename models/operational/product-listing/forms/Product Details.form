@@ -3,16 +3,31 @@
   "executionPlatformVersion": "8.10.0",
   "exporter": {
     "name": "Camunda Web Modeler",
-    "version": "605227b"
+    "version": "dba495b"
   },
   "schemaVersion": 19,
   "id": "Form_15qybik",
   "components": [
     {
-      "label": "Product Name",
+      "label": "Product Category",
       "type": "textfield",
       "layout": {
         "row": "Row_1gfnqmo",
+        "columns": null
+      },
+      "id": "Field_0w98aye",
+      "key": "productCategory",
+      "readonly": false,
+      "properties": { },
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Product Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0p0k5nd",
         "columns": null
       },
       "id": "Field_1kbtosx",
@@ -46,7 +61,7 @@
       "validate": {
         "required": true,
         "min": "0.01",
-        "max": "2"
+        "max": "1000"
       }
     },
     {
@@ -64,7 +79,73 @@
       }
     },
     {
-      "label": "Does this product contain any allergens?",
+      "label": "Farm Origin",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_18fmd9z",
+        "columns": null
+      },
+      "id": "Field_06jjgfs",
+      "key": "farmOrigin",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Seasonal availability start date",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0d1kgfe",
+        "columns": null
+      },
+      "id": "Field_1gh21d1",
+      "key": "availabilityStartDate",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Seasonal availability end date",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1pv5n17",
+        "columns": null
+      },
+      "id": "Field_0omd8lh",
+      "key": "availabilityEndDate",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Harvest Date (Optional)",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1yrd8mp",
+        "columns": null
+      },
+      "id": "Field_1bbq4dp",
+      "key": "datetime_tt48wh"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Best Before Date",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0yydsk4",
+        "columns": null
+      },
+      "id": "Field_07atpjc",
+      "key": "datetime_596vgb",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Allergen declaration - Does this product contain any allergens?",
       "values": [
         {
           "label": "Yes",
@@ -84,9 +165,6 @@
       "key": "allergenStatus",
       "validate": {
         "required": true
-      },
-      "conditional": {
-        "hide": "==allergenStatus != \"yes\""
       }
     },
     {
@@ -147,6 +225,10 @@
         {
           "label": "Tree nuts",
           "value": "treenuts"
+        },
+        {
+          "label": "NA",
+          "value": "NA"
         }
       ],
       "type": "checklist",
@@ -160,7 +242,7 @@
         "required": true
       },
       "conditional": {
-        "hide": "==allergenStatus != \"yes\""
+        "hide": "=allergenStatus != \"yes\""
       }
     },
     {
@@ -238,6 +320,16 @@
       "validate": {
         "required": true
       }
+    },
+    {
+      "label": "Submit",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1pzc293",
+        "columns": null
+      },
+      "id": "Field_14ehzii"
     }
   ],
   "type": "default"
