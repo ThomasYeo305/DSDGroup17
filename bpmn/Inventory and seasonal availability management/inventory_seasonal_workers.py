@@ -7,8 +7,6 @@ from camunda_orchestration_sdk import (
     CamundaAsyncClient,
     ConnectedJobContext,
     WorkerConfig,
-)
-from camunda_orchestration_sdk import (
     MessagePublicationRequest,
     MessagePublicationRequestVariables,
 )
@@ -378,11 +376,6 @@ async def main():
             ),
             callback=send_inventory_correction_request,
         )
-
-
-
-
-        
 
         await client.run_workers()
 
