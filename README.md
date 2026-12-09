@@ -1,13 +1,13 @@
-# Bristol Regional Food Network — Group 17
+# Bristol Regional Food Network - Group 17
 
-UWE | UFCFTR-30-3 | Task 1 — Sprint 3
+UWE | UFCFTR-30-3 | 
 
 ## Overview
 
 This project models and automates two producer-facing functionalities of the Bristol Regional Food Network (BRFN) marketplace:
 
-1. Product Listing and Validation — product submission, validation, manual correction, conditional organic certification verification and publication.
-2. Inventory and Seasonal Availability Management — retrieval by listing ID, stock and seasonal updates, validation, correction, confirmation and scheduled availability checks.
+1. Product Listing and Validation - product submission, validation, manual correction, conditional organic certification verification and publication.
+2. Inventory and Seasonal Availability Management - retrieval by listing ID, stock and seasonal updates, validation, correction, confirmation and scheduled availability checks.
 
 Camunda orchestrates the executable BPMN processes and human tasks. Python workers implement business rules, publish correlated messages and persist records in a shared SQLite database. The organic certification service is a sandbox implementation, not a live external certification API.
 
