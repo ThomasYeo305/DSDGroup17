@@ -1,0 +1,27 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "dba495b"
+  },
+  "schemaVersion": 19,
+  "id": "Form_1pncnsd",
+  "components": [
+    {
+      "label": "Product Listing ID",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1arlq3y",
+        "columns": null
+      },
+      "id": "Field_1v3391q",
+      "key": "listingId",
+      "description": "Enter the unique listing ID of your product",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default"
+}
